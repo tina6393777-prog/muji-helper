@@ -462,6 +462,62 @@ mark.hl{background:#fff176;color:#333;padding:1px 3px;border-radius:3px;font-wei
 
 </head>
 <body>
+<!-- ===== 小標籤＋最後更新日期＋紅點帶路（115/11 新增）===== -->
+<style>
+.qt-tags{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0 2px}
+.qt-tag{display:inline-block;font-size:11px;font-weight:700;line-height:1.5;padding:0 7px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+.qt-r{background:#FDECEC;color:#B42318;border-color:#F5C2C0}
+.qt-o{background:#FFF1E5;color:#B54708;border-color:#F9CFA8}
+.qt-y{background:#FFF8DB;color:#8A6100;border-color:#F2DE8C}
+.qt-g{background:#E8F6EC;color:#1E7A3C;border-color:#B5E0C2}
+.qt-b{background:#E8F0FD;color:#1D4ED8;border-color:#BCD0F7}
+.qt-p{background:#F3ECFD;color:#6B21A8;border-color:#D8C4F5}
+.qt-k{background:#F2F2F2;color:#555;border-color:#DDD}
+.qt-date{font-size:11px;color:#8a8a8a;margin-top:6px}
+.qt-date.old{color:#C2410C;font-weight:700}
+.qt-guide{display:flex;align-items:center;gap:8px;margin:6px 2px 4px;padding:7px 11px;border-radius:9px;background:#FFF4F2;border:1px dashed #F3A59B;color:#9F2A1C;font-size:12.5px;font-weight:600;line-height:1.45}
+.qt-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#E5322D;box-shadow:0 0 0 0 rgba(229,50,45,.6);animation:qtPulse 1.4s infinite}
+@keyframes qtPulse{0%{box-shadow:0 0 0 0 rgba(229,50,45,.55)}70%{box-shadow:0 0 0 9px rgba(229,50,45,0)}100%{box-shadow:0 0 0 0 rgba(229,50,45,0)}}
+</style>
+<script>
+/* 怎麼調整（給 Tina）：
+   ・QT_RULES：每一行是一種標籤。t＝標籤文字，c＝顏色（r紅 o橘 y黃 g綠 b藍 p紫 k灰），re＝答案裡出現這些字就貼上
+   ・日期來自 dates.json（用 GitHub 修改紀錄算出每題最後更新的月份）；超過 QT_OLD_MONTHS 個月會變橘色
+   ・紅點帶路：第一次打開才出現，打過一次字就不再顯示 */
+var QT_RULES=[{t:'要後送',c:'r',re:/後送/},{t:'會員相關',c:'b',re:/會員|Passport|MUJI Card/i},{t:'有費用',c:'y',re:/費用|收費|付費|運費/},{t:'⚠ 注意事項',c:'k',re:/注意|請勿|切勿|不可|禁止/}];
+var QT_OLD_MONTHS=6;
+var QT_DATES={};
+function qtTags(text,skip){
+  text=String(text||'');skip=skip||[];
+  var h='';
+  QT_RULES.forEach(function(r){
+    if(r.re.test(text)&&skip.indexOf(r.t)<0)h+='<span class="qt-tag qt-'+r.c+'">'+r.t+'</span>';
+  });
+  return h?'<div class="qt-tags">'+h+'</div>':'';
+}
+function qtDate(key){
+  var d=QT_DATES[key];if(!d)return'';
+  var p=d.split('/'),now=new Date();
+  var diff=(now.getFullYear()-(+p[0]))*12+(now.getMonth()+1-(+p[1]));
+  var old=diff>=QT_OLD_MONTHS;
+  return '<div class="qt-date'+(old?' old':'')+'">🕒 最後更新：'+d+(old?'（超過半年沒更新，建議再確認）':'')+'</div>';
+}
+function qtLoadDates(after){
+  fetch('dates.json?t='+Date.now()).then(function(r){return r.ok?r.json():{};})
+    .then(function(j){QT_DATES=j||{};if(after)try{after();}catch(e){}}).catch(function(){});
+}
+function qtGuide(inputId,tip,boxSel){
+  var inp=document.getElementById(inputId);if(!inp)return;
+  var KEY='qt_guide_done:'+location.pathname.split('/')[1];
+  try{if(localStorage.getItem(KEY))return;}catch(e){}
+  var g=document.createElement('div');g.className='qt-guide';
+  g.innerHTML='<span class="qt-dot"></span><span>'+tip+'</span>';
+  var box=(boxSel&&inp.closest(boxSel))||inp.parentNode;box.parentNode.insertBefore(g,box.nextSibling);
+  function done(){try{localStorage.setItem(KEY,'1');}catch(e){}if(g.parentNode)g.parentNode.removeChild(g);inp.removeEventListener('input',done);}
+  inp.addEventListener('input',done);
+}
+</script>
+
 <header>
   <div class="logo">MUJI</div>
   <div class="hinfo">
@@ -1376,14 +1432,14 @@ function initQAChips(){
 }
 function qaCard(q){
   var h='<div class="card"><div class="card-title">'+escH(q.t)+'</div>'
-       +'<div class="card-content">'+formatContent(q.c)+'</div>';
+       +qtTags(q.t+' '+q.c+' '+q.cat)+'<div class="card-content">'+formatContent(q.c)+'</div>';
   if(q.img&&q.img.length){
     h+=q.img.map(function(im){
       return '<div class="qaimg"><img src="'+im.src+'" alt="'+escH(im.cap||'')+'" loading="lazy" onclick="imgZoom(this.src)">'
             +(im.cap?'<div class="qacap">'+escH(im.cap)+'</div>':'')+'</div>';
     }).join('');
   }
-  return h+'<div class="card-cat">'+escH(q.cat)+'</div></div>';
+  return h+qtDate(q.t)+'<div class="card-cat">'+escH(q.cat)+'</div></div>';
 }
 function filterByCategory(cat){
   const res=document.getElementById('qa-results');
@@ -1953,14 +2009,14 @@ function smartQaHtml(qaScored){
   return qaScored.map(x=>{
     const q=x.item;
     var h='<div class="card smart-card"><div class="card-title">'+escH(q.t)+'</div>'
-         +'<div class="card-content">'+formatContent(q.c)+'</div>';
+         +qtTags(q.t+' '+q.c+' '+q.cat)+'<div class="card-content">'+formatContent(q.c)+'</div>';
     if(q.img&&q.img.length){
       h+=q.img.map(function(im){
         return '<div class="qaimg"><img src="'+im.src+'" alt="'+escH(im.cap||'')+'" loading="lazy" onclick="imgZoom(this.src)">'
               +(im.cap?'<div class="qacap">'+escH(im.cap)+'</div>':'')+'</div>';
       }).join('');
     }
-    return h+'<div class="card-cat">'+escH(q.cat)+'</div></div>';
+    return h+qtDate(q.t)+'<div class="card-cat">'+escH(q.cat)+'</div></div>';
   }).join('');
 }
 function smartSopHtml(sopScored){
@@ -2796,5 +2852,9 @@ function s9RenderRows(){
 })();
 </script>
 
+<script>
+qtLoadDates(function(){var i=document.getElementById('qa-input');if(i&&i.value.trim())searchQA();});
+qtGuide('qa-input','第一次使用？在上面輸入關鍵字試試，例如「退貨」「點數」，說法不一樣也找得到 👆');
+</script>
 </body>
 </html>
