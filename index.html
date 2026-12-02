@@ -305,6 +305,40 @@ mark.hl{background:#fff176;color:#333;padding:1px 3px;border-radius:3px;font-wei
 .nw-dl.nw-off{background:#eee;color:#888 !important;font-weight:normal}
 .nw-btn{background:#fff;color:#B81C22;border:1.5px solid #B81C22;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:bold;cursor:pointer;white-space:nowrap}
 .nw-btn:hover{background:#FFF0F0}
+
+/* ===== 芬香油回收退款（2026-12-02 新增）===== */
+#tab-oil .ol-head{background:#fff;border-radius:10px;padding:14px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-top:3px solid #B81C22}
+#tab-oil .ol-title{font-size:18px;font-weight:800;color:#B81C22}
+#tab-oil .ol-ver{font-size:12px;color:#777;margin-top:4px;line-height:1.6}
+#tab-oil .ol-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+#tab-oil .ol-fact{background:#fff;border-radius:10px;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-left:4px solid #B81C22}
+#tab-oil .ol-fact .k{font-size:12px;font-weight:800;margin-bottom:4px;color:#B81C22}
+#tab-oil .ol-fact .v{font-size:13px;line-height:1.6;color:#333}
+#tab-oil .ol-fact.g{border-left-color:#2E7D4F}#tab-oil .ol-fact.g .k{color:#22663f}
+#tab-oil .ol-fact.b{border-left-color:#2C6E9B}#tab-oil .ol-fact.b .k{color:#235a80}
+#tab-oil .ol-fact.o{border-left-color:#C25E00}#tab-oil .ol-fact.o .k{color:#9a4b00}
+#tab-oil .ol-box{background:#fff;border-radius:10px;padding:12px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+#tab-oil .ol-h2{font-size:15px;font-weight:800;color:#B81C22;margin:2px 0 10px}
+#tab-oil .ol-prod{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start}
+#tab-oil .ol-prod img{width:150px;border-radius:8px;border:1px solid #eee}
+#tab-oil .ol-cap{font-size:12px;color:#777;text-align:center;margin-top:4px}
+#tab-oil table{width:100%;border-collapse:collapse;font-size:13px}
+#tab-oil th{background:#B81C22;color:#fff;padding:6px 8px;text-align:left;font-weight:700}
+#tab-oil td{padding:6px 8px;border-bottom:1px solid #eee}
+#tab-oil td.bc{font-family:monospace;cursor:pointer;color:#235a80}
+#tab-oil td.bc:hover{text-decoration:underline}
+#tab-oil .ol-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#tab-oil .ol-step{background:#FBF8F2;border:1px solid #E2DCCF;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.65}
+#tab-oil .ol-step .t{font-weight:800;color:#7F0019;margin-bottom:4px}
+#tab-oil .ol-say{background:#FBF8F2;border-left:4px solid #7F0019;border-radius:6px;padding:10px 12px;font-size:14px;line-height:1.8;white-space:pre-wrap}
+#tab-oil .ol-copy{margin-top:8px;background:#B81C22;color:#fff;border:0;border-radius:6px;padding:6px 14px;font-size:13px;cursor:pointer}
+#tab-oil .ol-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+#tab-oil .ol-warn{background:#FFF5F5;border:1px solid #F1C4C4;border-radius:10px;padding:12px 14px}
+#tab-oil .ol-warn .t{color:#9b1c1c;font-weight:800;font-size:14px;margin-bottom:6px}
+#tab-oil .ol-warn li,#tab-oil .ol-ct li{font-size:13px;line-height:1.75}
+#tab-oil .ol-ct{background:#fff;border:1px solid #e3e3e3;border-radius:10px;padding:12px 14px}
+#tab-oil .ol-ct .t{font-weight:800;font-size:14px;margin-bottom:6px}
+@media(max-width:760px){#tab-oil .ol-facts,#tab-oil .ol-steps,#tab-oil .ol-two,#tab-oil .ol-prod{grid-template-columns:1fr}}
 </style>
 <style>
 /* ===== 大型家具 官網vs門市對照 ===== */
@@ -545,6 +579,7 @@ function qtGuide(inputId,tip,boxSel){
 <div class="tab active" onclick="showTab('qa',this)">📚 知識庫</div>
 <div class="tab tab-alert" onclick="showTab('sec91',this)">🚨 91APP資安</div>
 <div class="tab" onclick="showTab('nov',this)">🎁 11月活動&amp;中獎名單</div>
+<div class="tab" onclick="showTab('oil',this)">🧴 芬香油退款</div>
 <div class="tab" onclick="showTab('manual',this)">📄 說明書</div>
 <div class="tab" onclick="showTab('furniture',this)">🛋️ 大型家具</div>
 <div class="tab" onclick="showTab('comp',this)">🎟️ 補發券＆運費</div>
@@ -909,6 +944,60 @@ function qtGuide(inputId,tip,boxSel){
   <div id="size-content"></div>
 </div>
 
+<div id="tab-oil" class="panel">
+  <!-- ===== 空間芬香油 回收退款公告（2026-12-02 新增）===== -->
+  <div class="ol-head">
+    <div class="ol-title">🧴 指定款「空間芬香油」回收退款｜來電速查</div>
+    <div class="ol-ver">資料來源：MUJI 回收退款公告（2026/12 提供）。公告沒寫到的情況，請先記錄、找督導確認，不要自己承諾。</div>
+  </div>
+  <div class="ol-facts">
+    <div class="ol-fact"><div class="k">❓ 發生什麼事</div><div class="v">部分「空間芬香油系列」商品，使用時<b>瓶蓋開啟不易</b>。</div></div>
+    <div class="ol-fact o"><div class="k">📅 退款期限</div><div class="v"><b>即日起 ～ 2027/1/31（日）</b></div></div>
+    <div class="ol-fact b"><div class="k">🏬 去哪裡辦</div><div class="v"><b>全台任一家 MUJI 實體門市</b>，由門市人員協助回收退款</div></div>
+    <div class="ol-fact g"><div class="k">💰 怎麼退錢</div><div class="v">依<b>原購買支付方式</b>及<b>實際付款金額</b>退款</div></div>
+  </div>
+  <div class="ol-box">
+    <div class="ol-h2">📦 對象商品（6 款，皆 200ml／售價 690 元）</div>
+    <div class="ol-prod">
+      <div><img src="data:image/jpeg;base64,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" alt="空間芬香油"><div class="ol-cap">箭頭處＝瓶蓋</div></div>
+      <div><table><tr><th>#</th><th>條碼（點一下複製）</th><th>商品名稱</th><th>售價</th></tr><tr><td>1</td><td class="bc" title="點一下複製條碼" onclick="olCopy(this.textContent,this)">4711441362508</td><td>空間芬香油.紅檜/200ml</td><td>690</td></tr><tr><td>2</td><td class="bc" title="點一下複製條碼" onclick="olCopy(this.textContent,this)">4711441362515</td><td>空間芬香油.檸檬葉/200ml</td><td>690</td></tr><tr><td>3</td><td class="bc" title="點一下複製條碼" onclick="olCopy(this.textContent,this)">4711441362522</td><td>空間芬香油.臺灣杉/200ml</td><td>690</td></tr><tr><td>4</td><td class="bc" title="點一下複製條碼" onclick="olCopy(this.textContent,this)">4711441362539</td><td>空間芬香油.柳杉葉/200ml</td><td>690</td></tr><tr><td>5</td><td class="bc" title="點一下複製條碼" onclick="olCopy(this.textContent,this)">4711441362546</td><td>空間芬香油.薰衣草百里香/200ml</td><td>690</td></tr><tr><td>6</td><td class="bc" title="點一下複製條碼" onclick="olCopy(this.textContent,this)">4711441362553</td><td>空間芬香油.白玉蘭花葉/200ml</td><td>690</td></tr></table></div>
+    </div>
+  </div>
+  <div class="ol-box">
+    <div class="ol-h2">✅ 客人要退款：3 個條件／步驟</div>
+    <div class="ol-steps">
+      <div class="ol-step"><div class="t">① 確認商品＋狀況</div>是上表 6 款之一，而且<b>瓶蓋開啟不易</b></div>
+      <div class="ol-step"><div class="t">② 帶齊東西</div><b>購買憑證</b>＋<b>對象商品</b></div>
+      <div class="ol-step"><div class="t">③ 到門市辦理</div>2027/1/31 前，到<b>全台任一實體門市</b>辦理回收退款</div>
+    </div>
+  </div>
+  <div class="ol-box">
+    <div class="ol-h2">💬 一句話回應（可複製）</div>
+    <div class="ol-say" id="ol-say">很抱歉造成您使用上的不便。若您購買的「空間芬香油」有瓶蓋不易開啟的情形，請在 2027 年 1 月 31 日前，攜帶購買憑證和商品，到全台任一家 MUJI 無印良品實體門市，門市人員會協助辦理回收退款。退款會依您原本的付款方式及實際付款金額辦理。</div>
+    <button class="ol-copy" onclick="olCopy(document.getElementById('ol-say').textContent,this)">📋 複製話術</button>
+  </div>
+  <div class="ol-two">
+    <div class="ol-warn">
+      <div class="t">⚠️ 公告沒寫到的，先不要回答</div>
+      <ul>
+        <li>沒有購買憑證可不可以退？</li>
+        <li>官網／蝦皮訂單可不可以寄回退、或在線上退？</li>
+        <li>瓶蓋沒問題、只是不想用了能不能退？</li>
+        <li>可不可以換新品、換別款？</li>
+      </ul>
+      <div style="font-size:12.5px;color:#5a2a2a;margin-top:4px">👉 回客人「我幫您確認後再回覆」，寫進服務紀錄並找督導。</div>
+    </div>
+    <div class="ol-ct">
+      <div class="t">📝 服務紀錄 & 聯絡資訊</div>
+      <ul>
+        <li>問題摘要寫到「<b>芬香油退款</b>」關鍵字，方便統計</li>
+        <li>客服專線 <b>0800-50-51-51</b></li>
+        <li>客服信箱 <b>muji4you@mail.muji.tw</b></li>
+        <li>服務時間：週一～五 9:00-12:00／13:00-18:00（國定假日及例休假日除外）</li>
+      </ul>
+    </div>
+  </div>
+</div>
 <div id="tab-manual" class="panel">
   <div class="furn-section">
     <div class="furn-title">📄 商品說明書查詢</div>
@@ -1794,6 +1883,7 @@ function renderDC(list){
   document.getElementById('dc-results').innerHTML=html||'<div class="empty">找不到符合的據點</div>';
 }
 function dmCopy(b){const t=b.previousElementSibling.innerText;const done=()=>{const o=b.textContent;b.textContent='✅ 已複製';b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok');},1500);};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done);}else{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done();}}
+function olCopy(t,el){try{navigator.clipboard.writeText(t.trim());}catch(e){}var o=el.textContent;el.textContent='✅ 已複製';setTimeout(function(){el.textContent=o;},1200);}
 function showTab(id,el){
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
