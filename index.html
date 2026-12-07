@@ -32,6 +32,8 @@ input[type=text]:focus{outline:none;border-color:#B81C22;box-shadow:0 0 0 3px rg
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
 .chip{padding:4px 12px;background:#fff;border:1.5px solid #e0e0e0;border-radius:16px;cursor:pointer;font-size:12px;color:#555;transition:.15s}
 .chip:hover,.chip.active{background:#B81C22;color:#fff;border-color:#B81C22}
+.qa-chrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}.qa-chlabel{font-size:12px;font-weight:bold;color:#555}.qa-chhint{font-size:11px;color:#999}
+.qa-chbadge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;margin-right:6px;vertical-align:middle;font-weight:normal}.qa-chbadge.web{background:#e8f0fb;color:#2a5aa0}.qa-chbadge.shp{background:#fdeee6;color:#d4501c}
 .rcount{font-size:12px;color:#999;margin-bottom:8px}
 /* 卡片 */
 .measure-img{max-width:100%;height:auto;display:block;margin:0 auto;border:1px solid #eee;border-radius:6px;background:#fff}
@@ -596,6 +598,7 @@ function qtGuide(inputId,tip,boxSel){
 
 <div id="tab-qa" class="panel active">
   <div class="srow"><input id="qa-input" type="text" placeholder="輸入關鍵字…例如：退換貨、點數、羊毛洗滌、DC風扇維修"></div>
+  <div class="qa-chrow" id="qa-chrow"><span class="qa-chlabel">通路：</span><div class="chip active" data-ch="">全部</div><div class="chip" data-ch="官網">🛒 官網（91APP）</div><div class="chip" data-ch="蝦皮">🦐 蝦皮賣場</div><span class="qa-chhint">選官網或蝦皮時，兩邊通用的題目也會一起顯示</span></div>
   <div class="chips" id="qa-chips"></div>
   <div class="more-tools"><span class="mt-label">📂 其他查詢：</span><button type="button" onclick="showTab('store',this)">🏪 門市服務</button><button type="button" onclick="showTab('laundry',this)">🧺 洗滌與保養</button><button type="button" onclick="showTab('dc',this)">🔧 DC風扇維修</button><button type="button" onclick="showTab('size',this)">📏 尺寸查詢</button></div>
   <div class="rcount" id="qa-count"></div>
@@ -1647,7 +1650,7 @@ function expandKW(kw){
 function initQAChips(){
   const el=document.getElementById('qa-chips');
   QA_CATS.forEach(c=>{
-    const d=document.createElement('div');d.className='chip';d.textContent=c.label;
+    const d=document.createElement('div');d.className='chip';d.textContent=c.label;d._cat=c.cat;
     d.onclick=()=>{
       document.getElementById('qa-input').value='';
       el.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
@@ -1657,8 +1660,47 @@ function initQAChips(){
     el.appendChild(d);
   });
 }
+/* ===== 知識庫通路標籤（115/12）=====
+   每題自動判斷：官網 / 蝦皮 / 共用（沒把握一律共用，兩邊都查得到）
+   之後 Excel 若加「通路」欄（ch），以 Excel 為準 */
+const QA_CH_SHP_CAT=['19.蝦皮購物_回應範本','23.蝦皮賣場','13.蝦皮旗艦館'];
+const QA_CH_WEB_CAT=['18.官網購物_回應範本','09.官網購物相關','21.91 APP 後台'];
+const QA_CH_FIX={ /* 手動指定（標題：通路） */
+ '門市、官網皆可使用':'共用','我在網路上購買的商品如何退貨？':'官網',
+ '顯示退款完成但尚未收到款項':'官網','退款失敗、退款完成為什麼沒收到通知':'官網','我輸入的退款帳號好像填錯了，可以從哪裡修改':'官網','每周二正、逆物流撈單':'官網',
+ '物流通路材積重量限制':'官網','超商閉店':'官網','家具宅配約配的做法是什麼？':'官網','哪些情況有組裝？配件要不要組裝？':'官網',
+ '補收運費怎麼判斷？收多少？':'官網','超商未取等需要退運費，運費退款單在哪裡開？顧客問為什麼要填身分證？':'官網',
+ '顧客沒辦法辦退（沒有退貨單號），要怎麼處理？':'蝦皮','顧客訂單備註要求『全新未拆、非架上或退貨品』，怎麼回覆？':'蝦皮'
+};
+function qaCh(q){
+  if(q.ch==='官網'||q.ch==='蝦皮'||q.ch==='共用')return q.ch;
+  const t=String(q.t||'').trim(),cat=q.cat||'';
+  if(QA_CH_FIX[t])return QA_CH_FIX[t];
+  if(QA_CH_SHP_CAT.indexOf(cat)>=0)return '蝦皮';
+  if(QA_CH_WEB_CAT.indexOf(cat)>=0)return '官網';
+  const s=/蝦皮|聊聊/.test(t),w=/官網|91\s?APP|91app|網購|線上訂單|門市自取/i.test(t);
+  if(s&&!w)return '蝦皮';
+  if(w&&!s)return '官網';
+  return '共用';
+}
+let QA_CH='';
+function qaChOK(q){return !QA_CH||qaCh(q)===QA_CH||qaCh(q)==='共用';}
+function qaChBadge(q){const c=qaCh(q);return c==='官網'?'<span class="qa-chbadge web">官網</span>':c==='蝦皮'?'<span class="qa-chbadge shp">蝦皮</span>':'';}
+function qaChLabel(){return QA_CH?'【'+QA_CH+'＋共用】':'';}
+function initQACh(){
+  const row=document.getElementById('qa-chrow');if(!row)return;
+  row.querySelectorAll('.chip').forEach(d=>{
+    d.onclick=()=>{
+      QA_CH=d.getAttribute('data-ch')||'';
+      row.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));d.classList.add('active');
+      const kw=document.getElementById('qa-input').value.trim();
+      const act=document.querySelector('#qa-chips .chip.active');
+      if(kw)searchQA();else if(act&&act._cat)filterByCategory(act._cat);
+    };
+  });
+}
 function qaCard(q){
-  var h='<div class="card"><div class="card-title">'+escH(q.t)+'</div>'
+  var h='<div class="card"><div class="card-title">'+qaChBadge(q)+escH(q.t)+'</div>'
        +qtTags(q.t+' '+q.c+' '+q.cat)+'<div class="card-content">'+formatContent(q.c)+'</div>';
   if(q.img&&q.img.length){
     h+=q.img.map(function(im){
@@ -1671,8 +1713,8 @@ function qaCard(q){
 function filterByCategory(cat){
   const res=document.getElementById('qa-results');
   const cnt=document.getElementById('qa-count');
-  const matched=QA.filter(q=>q.cat===cat);
-  cnt.textContent=cat+'：共 '+matched.length+' 筆';
+  const matched=QA.filter(q=>q.cat===cat&&qaChOK(q));
+  cnt.textContent=qaChLabel()+cat+'：共 '+matched.length+' 筆';
   res.innerHTML=matched.length?matched.map(qaCard).join(''):'<div class="empty">此分類暫無資料</div>';
 }
 /* ===== 知識庫搜尋 v2（115/11）：拆詞＋同義詞＋相符度排序 =====
@@ -1758,22 +1800,22 @@ function searchQA(){
   document.getElementById('qa-chips').querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
   if(!kw){res.innerHTML='';cnt.textContent='';return;}
   const T=qaTerms(kw);
-  let list=qaIndex().map(d=>({d,...qaScore(d,T)})).filter(x=>x.s>=6);
+  let list=qaIndex().filter(d=>qaChOK(d.q)).map(d=>({d,...qaScore(d,T)})).filter(x=>x.s>=6);
   list.sort((a,b)=>b.s-a.s);
   if(list.length){const top=list[0].s;list=list.filter(x=>x.s>=Math.max(6,top*0.25));}
   if(!list.length){
-    cnt.textContent='找到 0 筆結果';
+    cnt.textContent=qaChLabel()+'找到 0 筆結果'+(QA_CH?'（可切回「全部」再找找看）':'');
     res.innerHTML='<div class="empty">找不到相關資料 😥<br><br>'
       +'小提醒：<br>・試試<b>更短的詞</b>，例如「包裹不見了怎麼辦」→「遺失」<br>・用<b>空格分開</b>重點，例如「家具 組裝費」<br>・或點上面的<b>分類</b>直接瀏覽<br><br>'
       +'<button class="qa-smartbtn" onclick="qaGoSmart()">🔍 改用「智慧問答」找找看</button></div>';
     return;
   }
   const shown=list.slice(0,30);
-  cnt.textContent='找到 '+list.length+' 筆，依相符度排序（越上面越相關）'+(list.length>30?'，先顯示前 30 筆':'');
+  cnt.textContent=qaChLabel()+'找到 '+list.length+' 筆，依相符度排序（越上面越相關）'+(list.length>30?'，先顯示前 30 筆':'');
   res.innerHTML=shown.map((x,i)=>{
     let h=qaCard(x.d.q);
-    h=h.replace('<div class="card-title">'+escH(x.d.q.t)+'</div>',
-      '<div class="card-title">'+(i===0&&x.titleHit?'<span class="qa-best">最相符</span>':'')+qaMarkTitle(x.d.q.t,x.hits)+'</div>');
+    h=h.replace('<div class="card-title">'+qaChBadge(x.d.q)+escH(x.d.q.t)+'</div>',
+      '<div class="card-title">'+(i===0&&x.titleHit?'<span class="qa-best">最相符</span>':'')+qaChBadge(x.d.q)+qaMarkTitle(x.d.q.t,x.hits)+'</div>');
     return h;
   }).join('');
 }
@@ -2112,7 +2154,7 @@ function renderSMS(kw,cat){
   }).join(''):'<div class="empty">找不到相關簡訊範本</div>';
 }
 function searchSMS(){renderSMS(document.getElementById('sms-input').value.trim(),smsCat);}
-initQAChips();initCityChips();initSizeTabs();initLaundry();initDC();initReplyChips();
+initQAChips();initQACh();initCityChips();initSizeTabs();initLaundry();initDC();initReplyChips();
 renderCatalogIndex();renderFurniture();renderSOP(SOP);renderAccounts('');initSMSChips();renderSMS('','');
 document.getElementById('qa-input').addEventListener('input',searchQA);
 document.getElementById('qa-input').addEventListener('keydown',e=>{if(e.key==='Enter') searchQA();});
