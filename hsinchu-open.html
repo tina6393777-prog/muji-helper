@@ -334,7 +334,9 @@ function analyze(txt){
   const up=r.updates.map((u,i)=>`<label class="it"><input type="checkbox" data-u="${i}" checked><div><span class="t">${esc(u.c.order)}</span> <span class="who">${esc(u.c.name||"")}</span>
     ${u.close?'<span class="bd c">→ 結案</span>':""}${u.cat?`<span class="bd">→ ${catTxt(u.cat)}</span>`:""}${u.fault?`<span class="bd f">${esc(u.fault)}</span>`:""}
     <div class="n">${esc(u.notes.join("\n"))}</div></div></label>`).join("");
-  const ad=r.adds.map((a,i)=>`<label class="it"><input type="checkbox" data-a="${i}" checked><div><span class="t">${esc(a.row.order||a.row.trk)}</span> <span class="who">${esc(a.row.name||"")}</span>
+  const OLD=new Date();OLD.setHours(0,0,0,0);OLD.setDate(OLD.getDate()-14);
+  const isOld=a=>{const d=toDate(a.row.first);return d&&d<OLD};const nOld=r.adds.filter(isOld).length;
+  const ad=r.adds.map((a,i)=>`<label class="it"><input type="checkbox" data-a="${i}" ${isOld(a)?"":"checked"}><div><span class="t">${esc(a.row.order||a.row.trk)}</span> <span class="who">${esc(a.row.name||"")}</span>
     <span class="bd ${a.row.cat==="我方"?"m":""}">${a.row.cat==="我方"?"待客服追蹤":"等新竹"}</span>${a.row.fault?`<span class="bd f">${esc(a.row.fault)}</span>`:""}${a.row.hold?`<span class="bd">保留至 ${esc(a.row.hold.slice(5).replace("-","/"))}</span>`:""}
     <div class="n">${a.row.order&&a.row.trk?esc(a.row.trk)+"\n":""}${esc(a.notes.join("\n"))}</div></div></label>`).join("");
   const cn=r.closedNew.map(a=>esc((a.row.order||a.row.trk)+" "+(a.row.name||""))).join("、");
@@ -342,6 +344,7 @@ function analyze(txt){
   box.innerHTML=`<h2>📥 匯入 LINE 對話</h2>
    <div class="hint">讀到 <b>${fresh.length}</b> 則新訊息（${esc(fmtDT(fresh[0].dt))} ～ ${esc(fmtDT(fresh[fresh.length-1].dt))}）。請檢查下面的建議，<b>不對的取消打勾</b>。</div>
    ${up?`<div class="sec">🔄 更新既有案件 <small>${r.updates.length} 筆</small></div>${up}`:""}
+   ${nOld?`<div class="warn on">⚠️ 有 ${nOld} 筆新增案件是 14 天前的舊訊息，可能是重複匯入，已先幫你取消打勾。確定要新增再自己勾回來。</div>`:""}
    ${ad?`<div class="sec">🆕 新增案件 <small>${r.adds.length} 筆</small></div>${ad}`:""}
    ${cn?`<div class="sec">✅ 這段期間新出現、也已處理完的 <small>${r.closedNew.length} 筆，不新增</small></div><div class="hint">${cn}</div>`:""}
    ${man?`<div class="sec">👀 沒有單號、對不上案件的訊息 <small>${r.manual.length} 則，請自己看一下需不需要在案件上「更新進度」或「結案」</small></div>${man}`:""}
