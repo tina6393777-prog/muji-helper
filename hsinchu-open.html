@@ -232,6 +232,7 @@ function clean(text,fullName,masked){let t=text.split("\n").filter(l=>!PII_LINE.
   if(masked&&/^[\u4e00-\u9fff][*]+[\u4e00-\u9fff]$/.test(masked)){const re=new RegExp(masked[0]+"[\u4e00-\u9fff]{"+(masked.length-2)+"}"+masked[masked.length-1],"g");t=t.replace(re,masked)}
   return t||"（無文字內容）"}
 // ★ 個資自動隱碼：同仁手動輸入的進度／結案／新增內容，送出前一律先過這一關
+const SURNAME="陳林黃張李王吳劉蔡楊許鄭謝郭洪曾邱廖賴徐周葉蘇莊呂江何蕭羅高潘簡朱鍾彭游詹胡施沈余趙盧梁顏柯孫魏翁戴范宋方鄧杜傅侯曹薛丁卓阮馬董温唐藍蔣石古紀姚連歐馮程湯田康姜汪白鄒尤巫鐘涂龔嚴韓袁金童黎陸夏柳邵錢伍倪溫于譚駱熊任甘秦顧毛章史官萬俞雷粘饒闕凃賀殷";
 function maskPII(t,masked){if(!t)return t;
   t=String(t);const names=new Set();let m;
   const r1=/(?:客戶姓名|姓名|收件人|寄件人|聯絡人)\s*[:：]\s*([一-鿿]{2,4})(?![一-鿿])/g;
@@ -241,8 +242,8 @@ function maskPII(t,masked){if(!t)return t;
   // 【官網】王小明、【蝦皮】王小明 這種寫法
   const r3=/【(?:官網|蝦皮)】\s*([一-鿿]{2,4})(?![一-鿿*＊])/g;
   while((m=r3.exec(t)))names.add(m[1]);
-  // 單獨一行只有 3 個中文字（多半是客人全名，例如 @Jamie 下一行的名字）
-  t.split("\n").forEach(l=>{const s=l.replace(/[\s​]/g,"");if(/^[一-鿿]{3}$/.test(s)&&!/[收謝到好的解已請上]/.test(s))names.add(s)});
+  // 單獨一行只有 3 個中文字、第一個字是常見姓氏（多半是客人全名，例如 @Jamie 下一行的名字；「配送中」「待追蹤」不會被誤遮）
+  t.split("\n").forEach(l=>{const s=l.replace(/[\s\u200b]/g,"");if(/^[\u4e00-\u9fff]{3}$/.test(s)&&SURNAME.includes(s[0])&&!/[收謝到好的解已請上配送中待追蹤取退貨件倉站所派完成客戶處理]/.test(s))names.add(s)});
   names.forEach(n=>{t=t.split(n).join(maskName(n))});
   t=t.split("\n").filter(l=>!PII_LINE.test(l)).join("\n");
   const r=clean(t,nameOf(t),masked);return r==="（無文字內容）"?"（個資已隱藏）":r}
