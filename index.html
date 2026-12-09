@@ -617,6 +617,7 @@ function qtGuide(inputId,tip,boxSel){
 <div class="tab active" onclick="showTab('qa',this)">📚 知識庫</div>
 <div class="tab tab-alert" onclick="showTab('sec91',this)">🚨 91APP資安</div>
 <div class="tab" onclick="showTab('nov',this)">🎁 11月活動&amp;中獎名單</div>
+<div class="tab" onclick="showTab('dec',this)">🎄 12月滿額抽獎</div>
 <div class="tab" onclick="showTab('oil',this)">🧴 芬香油退款</div>
 <div class="tab" onclick="showTab('manual',this)">📄 說明書</div>
 <div class="tab" onclick="showTab('furniture',this)">🛋️ 大型家具</div>
@@ -626,7 +627,6 @@ function qtGuide(inputId,tip,boxSel){
 <div class="tab" onclick="showTab('gen',this)">✍️ 回應產生器</div>
 <div class="tab" onclick="showTab('smart',this)" style="display:none">🔍 智慧問答</div>
 <div class="tab" onclick="showTab('reply',this)" style="display:none">💬 回覆範本</div>
-<div class="tab" onclick="showTab('sms',this)">📱 簡訊範本</div>
 <div class="tab" onclick="showTab('sop',this)">📋 客服SOP</div>
 <div class="tabgroup gsep gdiv"></div>
 <div class="tab" onclick="showTab('accounts',this)">🔐 常用網頁</div>
@@ -637,7 +637,7 @@ function qtGuide(inputId,tip,boxSel){
     <div id="kb-sug" class="kb-sug"></div></div>
   <div class="kb-tip">一次搜尋 <b>知識庫＋回覆範本＋客服SOP</b>（原「智慧問答」已合併到這裡）</div>
   <div class="qa-chrow" id="qa-chrow"><span class="qa-chlabel">通路：</span><div class="chip active" data-ch="">全部</div><div class="chip" data-ch="官網">🛒 官網（91APP）</div><div class="chip" data-ch="蝦皮">🦐 蝦皮賣場</div><span class="qa-chhint">選官網或蝦皮時，兩邊通用的題目也會一起顯示</span></div>
-  <div class="more-tools"><span class="mt-label">📂 其他查詢：</span><button type="button" onclick="showTab('store',this)">🏪 門市服務</button><button type="button" onclick="showTab('laundry',this)">🧺 洗滌與保養</button><button type="button" onclick="showTab('dc',this)">🔧 DC風扇維修</button><button type="button" onclick="showTab('size',this)">📏 尺寸查詢</button></div>
+  <div class="more-tools"><span class="mt-label">📂 其他查詢：</span><button type="button" onclick="showTab('sms',this)">📱 簡訊範本</button><button type="button" onclick="showTab('store',this)">🏪 門市服務</button><button type="button" onclick="showTab('laundry',this)">🧺 洗滌與保養</button><button type="button" onclick="showTab('dc',this)">🔧 DC風扇維修</button><button type="button" onclick="showTab('size',this)">📏 尺寸查詢</button></div>
   <div class="rcount" id="qa-count"></div>
   <div id="qa-results"></div>
 </div>
@@ -921,6 +921,175 @@ function qtGuide(inputId,tip,boxSel){
   </details>
   <div class="fcmp-src">資料來源：26.11 官網活動規劃（2026/10 整理）；中獎通知 2026/11/30 更新</div>
 </div>
+
+<div id="tab-dec" class="panel">
+  <!-- ===== 12月滿額登記抽好禮（2026-12-09 新增，資料來源：1217_0103消費滿額登記抽好禮相關警語.xlsx）===== -->
+  <div class="fcmp-box">
+    <div style="font-size:16px;font-weight:bold;color:#B81C22;padding:4px 0">🎄 12 月官網 滿額登記抽好禮（12/17～1/3）</div>
+    <div class="fcmp-alert">👉 <b>只限官網</b>、<b>購物不會自動參加</b>！客人要自己到「會員專區 › 登記活動專區」登記，最晚 <b>2027/1/3（日）23:59</b> 前。</div>
+    <div class="pk-grid">
+      <div class="pk-item"><div class="pk-t">🛒 活動／登記期間</div>2026/12/17（四）～2027/1/3（日）<br><span class="pk-s">兩個期間一樣，登記截止 1/3 23:59</span></div>
+      <div class="pk-item"><div class="pk-t">📢 公告中獎</div>2027/1/21（四）前<br><span class="pk-s">官網公告＋寄 Email 到會員註冊信箱</span></div>
+      <div class="pk-item"><div class="pk-t">📮 寄回領獎資料</div>2027/2/14（日）前<br><span class="pk-s">郵戳為憑，<b>要寄掛號</b></span></div>
+      <div class="pk-item"><div class="pk-t">🎁 獎品寄出</div>2027/2/15（一）起陸續寄出</div>
+    </div>
+    <div style="margin:10px 0 2px"><a href="https://shop.muji.tw/site/event-2026dec" target="_blank" rel="noopener" style="display:inline-block;background:#7f0019;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;font-weight:bold;">🔗 活動頁（點我開啟）</a> <span style="color:#666;font-size:13px;">＊預計網址，12/17 上線後如果打不開請回報督導</span></div>
+  </div>
+
+  <details class="fcmp-box pk-box" open>
+    <summary>⚠️ 跟 11 月活動不一樣的地方（先看這個！） <span class="fcmp-sub">（點此收合／展開）</span></summary>
+    <div class="fcmp-scroll"><table class="fcmp-fee comp-tbl">
+      <tr><th>項目</th><th>11 月</th><th>12 月（這次）</th></tr>
+      <tr><td>最低門檻</td><td>3,000</td><td class="fcmp-d"><b>2,000</b></td></tr>
+      <tr><td>中獎通知</td><td>Email＋電話</td><td class="fcmp-d"><b>Email</b>（MUJI passport 會員註冊信箱）</td></tr>
+      <tr><td>要寄回的文件</td><td>中獎收據正本＋身分證影本</td><td class="fcmp-d"><b>領獎人證明表正本</b>＋身分證正反面影本</td></tr>
+      <tr><td>寄送方式</td><td>平信即可</td><td class="fcmp-d"><b>掛號</b></td></tr>
+      <tr><td>寄回期限</td><td>12/28</td><td class="fcmp-d"><b>2027/2/14</b>（郵戳為憑）</td></tr>
+    </table></div>
+  </details>
+
+  <details class="fcmp-box pk-box" open>
+    <summary>🎯 門檻與獎品 <span class="fcmp-sub">（點此收合／展開）</span></summary>
+    <div class="fcmp-scroll"><table class="fcmp-fee">
+      <tr><th>單筆消費滿</th><th>獎品</th><th>市價</th><th>名額</th><th>商品頁</th></tr>
+      <tr><td rowspan="2"><b>2,000</b></td><td>可減輕肩膀負擔撥水加工後背包／黑色</td><td>790</td><td class="fcmp-d">10 名</td><td><a href="https://shop.muji.tw/SalePage/Index/12034127" target="_blank" rel="noopener">查看</a></td></tr>
+      <tr><td>空間芬香油組合.綠意／200ml<br><span class="pk-s">＝空間芬香油.綠意 200ml（690）＋芬香油用藤枝 6 入（99）</span></td><td>789</td><td class="fcmp-d">10 名</td><td><a href="https://shop.muji.tw/SalePage/Index/10829847" target="_blank" rel="noopener">芬香油</a>／<a href="https://shop.muji.tw/SalePage/Index/11952374" target="_blank" rel="noopener">藤枝</a></td></tr>
+      <tr><td><b>5,000</b></td><td>大容量超音波芬香噴霧器＋精油.甜柑橘 10ml 芬香組合<br><span class="pk-s">＝噴霧器（2,690）＋精油（290）</span></td><td>2,980</td><td class="fcmp-d">3 名</td><td><a href="https://shop.muji.tw/SalePage/Index/11966890" target="_blank" rel="noopener">噴霧器</a>／<a href="https://shop.muji.tw/SalePage/Index/10771980" target="_blank" rel="noopener">精油</a></td></tr>
+      <tr><td><b>10,000</b></td><td>四輪硬殼止滑拉桿箱 75L（<b>不挑色</b>）</td><td>6,990</td><td class="fcmp-d">1 名</td><td><a href="https://shop.muji.tw/SalePage/Index/11966863" target="_blank" rel="noopener">查看</a></td></tr>
+    </table></div>
+    <div class="fcmp-note">＊總共 <b>24 名</b>。拉桿箱<b>不挑色</b>＝顏色隨機，客人不能指定。<br>＊「市價」是官網售價，給同仁參考用。</div>
+  </details>
+
+  <details class="fcmp-box pk-box">
+    <summary>📋 客人怎麼登記（3 步驟） <span class="fcmp-sub">（點此收合／展開）</span></summary>
+    <div id="dec-steps" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:6px 0 4px">
+      <div class="pk-item"><div class="pk-t">STEP 1：會員專區</div>登入官網，進「會員專區」，點<b>「登記活動專區」</b></div>
+      <div class="pk-item"><div class="pk-t">STEP 2：登記活動</div>在<b>「可登記」</b>分頁選符合資格的訂單，選<b>一個門檻</b>，點<b>「立即登記」</b></div>
+      <div class="pk-item"><div class="pk-t">STEP 3：完成登記</div>切到<b>「已登記」</b>分頁，看到<b>「已登記」</b>才算成功</div>
+    </div>
+    <div class="fcmp-note">＊登記畫面和 11 月活動相同，截圖為示意圖（畫面上的活動名稱、日期是 11 月的）。</div>
+  </details>
+
+  <details class="fcmp-box pk-box" open>
+    <summary>🚫 最容易講錯的 6 件事 <span class="fcmp-sub">（點此收合／展開）</span></summary>
+    <div class="fcmp-keys">
+      <ol>
+        <li><b>要自己登記</b>：只買東西沒登記＝沒有抽獎資格</li>
+        <li><b>一筆訂單只能登記一次、只能選一個門檻</b>，<b>登記後不能改</b></li>
+        <li><b>金額怎麼算</b>：以發票實際結帳金額為準，先扣掉折扣、點數折抵、折價券，<b>運費不算</b></li>
+        <li><b>不能合併</b>：兩筆訂單金額不能加在一起算</li>
+        <li><b>退貨／取消</b>：金額變成不到門檻，資格直接取消，<b>不另外通知</b></li>
+        <li><b>領獎要寄掛號</b>，2/14 前（郵戳為憑）沒寄、資料不齊 → 視同放棄，<b>不遞補</b></li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="fcmp-box pk-box">
+    <summary>📅 整體時程（黃底＝客服室負責） <span class="fcmp-sub">（點此收合／展開）</span></summary>
+    <div class="fcmp-scroll"><table class="fcmp-fee comp-tbl">
+      <tr><th>日期</th><th>工作</th><th>負責</th></tr>
+      <tr><td>2026/12/17（四）～2027/1/3（日）</td><td>活動＋登記期間</td><td>—</td></tr>
+      <tr><td>1/15（五）</td><td>名單撈取</td><td>EC TEAM</td></tr>
+      <tr><td>1/19（二）</td><td>電腦抽獎、錄影存證</td><td>EC TEAM、法務</td></tr>
+      <tr><td>1/20（三）</td><td>中獎名單交給客服室、官網公告</td><td>EC TEAM</td></tr>
+      <tr style="background:#FFF59D"><td><b>1/21（四）～1/27（三）</b></td><td><b>中獎通知</b></td><td><b>客服室</b></td></tr>
+      <tr><td>1/28（四）～2/14（日）</td><td>顧客回函收件確認<br><span class="pk-s">2/4～2/10 過年期間</span></td><td>EC TEAM</td></tr>
+      <tr><td>2/15（一）～2/19（五）</td><td>獎品寄送</td><td>EC TEAM</td></tr>
+    </table></div>
+    <div class="fcmp-note">＊中獎名單、通知信內容、領獎人證明表，等業主 1/20 給了再補到這裡。</div>
+  </details>
+
+  <details class="fcmp-box pk-box">
+    <summary>📮 中獎後要做什麼（客人問就照這個講） <span class="fcmp-sub">（點此收合／展開）</span></summary>
+    <div class="fcmp-keys">
+      <ol>
+        <li>中獎會收到 Email（寄到 <b>MUJI passport 會員註冊信箱</b>），官網也會公告名單</li>
+        <li><b>2027/2/14（日）前</b>（郵戳為憑）用<b>掛號</b>寄回：<br>　■ <b>身分證正反面影本</b><br>　■ <b>領獎人證明表正本</b></li>
+        <li>確認資料無誤後，獎品 <b>2/15 起</b>陸續寄出（只寄<b>台、澎、金、馬</b>）</li>
+        <li>逾期、資料不齊、沒照規定寄 → 視同放棄，<b>不遞補</b></li>
+        <li>寄出後如果因為地址寫錯、沒人簽收等客人的原因送不到 → <b>不補發</b></li>
+      </ol>
+    </div>
+    <div class="fcmp-fee-title">💰 要不要繳稅</div>
+    <div class="fcmp-scroll"><table class="fcmp-fee">
+      <tr><th>獎品</th><th>價值</th><th>列入年度所得？</th><th>要先繳 10%？</th></tr>
+      <tr><td>後背包／芬香油組合</td><td>790／789</td><td>不用（未滿 1,000）</td><td>不用</td></tr>
+      <tr><td>噴霧器＋精油組合</td><td>2,980</td><td class="fcmp-d">要</td><td>不用</td></tr>
+      <tr><td>拉桿箱 75L</td><td>6,990</td><td class="fcmp-d">要</td><td>不用</td></tr>
+    </table></div>
+    <div class="fcmp-note">＊滿 1,000 元列入中獎人年度綜合所得；滿 20,000 元才要先繳 10%（這次的獎品都沒到）。</div>
+  </details>
+
+  <details class="fcmp-box pk-box" open>
+    <summary>❓ 客人常問 <span class="fcmp-sub">（點此收合／展開）</span></summary>
+    <div class="pk-qa">
+      <div class="pk-q">Q：我買超過 2,000 了，為什麼沒有抽獎資格？</div>
+      <div class="pk-a">請依序確認：① 是不是在<b>官網</b>買的 ② 有沒有到會員專區<b>完成登記</b> ③ 扣掉折扣、點數、折價券後（不含運費）還有沒有滿門檻 ④ 訂單是不是在 <b>12/17～1/3</b> 之間 ⑤ 有沒有退貨或取消。</div>
+      <div class="pk-q">Q：我買 6,000，可以登記 2,000 的獎品嗎？</div>
+      <div class="pk-a">可以，門檻是<b>自己選</b>的，但一筆訂單<b>只能選一個</b>，登記後不能改，請客人想清楚再按。</div>
+      <div class="pk-q">Q：我登記錯門檻了，可以改嗎？</div>
+      <div class="pk-a"><b>不行。</b>登記後無法更改，每筆訂單只有一次中獎機會。</div>
+      <div class="pk-q">Q：兩筆訂單可以合併計算嗎？</div>
+      <div class="pk-a"><b>不行。</b>以<b>單筆訂單</b>計算。不同訂單各自有滿門檻，就可以各登記一次。</div>
+      <div class="pk-q">Q：我 1/3 晚上下單，隔天再登記可以嗎？</div>
+      <div class="pk-a"><b>不行。</b>登記也要在 <b>1/3 23:59 前</b>完成，請客人下單後馬上去登記。</div>
+      <div class="pk-q">Q：我在門市／蝦皮買的可以參加嗎？</div>
+      <div class="pk-a"><b>不行</b>，這個活動只限 <b>MUJI 無印良品官網</b>購物。</div>
+      <div class="pk-q">Q：怎麼知道有沒有中獎？</div>
+      <div class="pk-a"><b>1/21 前</b>官網公告，並寄 Email 到會員註冊信箱；也可以到「登記活動專區 › 已登記」查看，中獎會顯示「<b style="color:#2e7d32">已中獎</b>」。</div>
+      <div class="pk-q">Q：中獎後要準備什麼？可以平信嗎？</div>
+      <div class="pk-a">2/14 前（郵戳為憑）把<b>身分證正反面影本＋領獎人證明表正本</b>用<b>掛號</b>寄回。這次規定是掛號，請不要講成平信。</div>
+      <div class="pk-q">Q：拉桿箱可以選顏色嗎？獎品可以換或折現嗎？</div>
+      <div class="pk-a"><b>不行。</b>拉桿箱不挑色（隨機出貨）；所有獎品都不能兌現、挑款或更換。</div>
+      <div class="pk-q">Q：獎品壞了有保固嗎？</div>
+      <div class="pk-a">活動獎項<b>不提供保固</b>。如果發送時缺貨，MUJI 會改送同等級的獎品。</div>
+      <div class="pk-q">Q：誰可以參加？獎品可以寄國外嗎？</div>
+      <div class="pk-a">限<b>成年</b>且持有<b>中華民國身分證</b>的會員；獎品只寄<b>台、澎、金、馬</b>，不寄海外。</div>
+    </div>
+    <div class="fcmp-note">＊其他活動疑問可請客人寫信到客服信箱：muji4you@mail.muji.tw</div>
+  </details>
+
+  <details class="fcmp-box pk-box">
+    <summary>📜 官方活動警語全文（客人要看原文時用） <span class="fcmp-sub">（點此收合／展開）</span></summary>
+    <div style="font-size:13px;line-height:1.8;color:#333">
+      <b>一、活動門檻</b><br>
+      2026/12/17(四)-2027/1/3(日)活動期間於MUJI無印良品官網購物，單筆消費滿指定門檻，即可參加本活動。<br>
+      門檻一：消費滿$2000登記抽「可減輕肩膀負擔撥水加工後背包黑色」(限額10名)、「空間芬香油組合.綠意/200ml」(限額10名)。<br>
+      門檻二：消費滿$5000登記抽「大容量超音波芬香噴霧器+精油.甜柑橘/10ml芬香組合」(限額3名)。<br>
+      門檻三：消費滿$10000登記抽「四輪硬殼止滑拉桿箱75L(不挑色)」(限額1名)。<br><br>
+      <b>二、活動內容</b><br>
+      1.活動期間內，於官網購物消費滿額，即可獲得 1 次抽獎機會；每筆訂單限獲得 1 次抽獎機會，擇一門檻登記。登記後無法事後更改，登記前請謹慎選擇。每筆訂單僅有一次中獎機會，以最終登記時間為準。<br>
+      2.消費金額以發票實際結帳金額為準，並須扣除各項優惠折扣、點數折抵、折價券等優惠後計算，運費不列入活動門檻計算。<br>
+      3.本活動將以電腦隨機抽獎方式抽出中獎人，中獎名單將於2027/1/21前公告於MUJI無印良品官網，並以MUJI passport會員註冊信箱發送MAIL通知中獎人。<br><br>
+      <b>三、登記抽獎方式</b><br>
+      1.符合活動資格之會員，須於活動期間內至會員專區指定活動頁面完成抽獎登記。<br>
+      2.每筆符合資格之訂單限登記一次。<br>
+      3.抽獎登記期間為2026/12/17(四)-2027/1/3(日)。符合活動資格之會員，最遲須於2027/1/3 23:59前至指定活動頁面完成抽獎登記。<br><br>
+      <b>四、抽獎資格說明</b><br>
+      1.抽獎資格以單筆訂單計算。<br>
+      2.單筆消費滿額，依照自選登記門檻、獲得 1 次中獎機會。<br>
+      3.如因退貨、取消訂單或其他因素，致原交易實質結帳金額未達活動門檻或不符合活動資格者，將取消抽獎資格，恕不另行通知。<br><br>
+      <b>【獎項領取注意事項】</b><br>
+      1.本活動得獎名單預計於2027/1/21前公告。<br>
+      2.獎品以登記於MUJI passport 會員的EMAIL為主，以MAIL通知兌獎，獎品不得兌現、挑款或更換。<br>
+      3.中獎人需於2027/2/14(日)前(以郵戳為憑)提供以下文件：■身分證正反面影本 ■領獎人證明表正本 ■掛號寄回。逾期、資料不齊全或未依規定提供者，視同放棄中獎資格，不另行遞補。經本公司確認中獎人資料無誤及完成稅款繳納(如有)後，實體獎品將於 2027/2/15 起陸續寄出。獎品寄出後如因中獎人填寫資料錯誤、無人簽收或其他可歸責於中獎人之事由致無法送達者，恕不補發。<br>
+      4.依所得稅法第二條、第八十八條、第八十九條及第九十二條、及各類所得扣繳率標準規定辦理相關中獎事宜，於年度所得獎項金額(價值)累計達新臺幣1,000元以上者，應列入中獎人年度綜合所得；所得獎項金額(價值)為新臺幣20,000元以上者，中獎人須自行負擔10%機會中獎稅金(若非中華民國境內居住之個人為20%)。前述依法應繳納之稅款，應由中獎人自行負擔，並須依本公司通知之期限與方式，先行匯繳應扣繳之稅額予本公司，以利本公司依法辦理扣繳及申報作業；未於期限內完成稅款繳納者，視同放棄中獎資格。中獎人完成稅款繳納並經本公司確認無誤後，始得辦理獎項領取。<br>
+      5.本活動參與者，僅限法定成年人且具持有中華民國身分證之自然人。參與本活動者，如有各條款中要件認定之不適格，本公司將得取消贈獎資格。<br>
+      6.本活動的各獎項，台灣無印良品將不提供保固服務，如於發送期間有缺品情形，台灣無印良品得另以將得另行以同等級獎項之贈品提供(同等級之認定，均依本公司為準)。<br>
+      7.如本活動因不可抗力等特殊原因無法執行或舉辦時，台灣無印良品保留更換內容及調整或終止活動等權利。本活動如有未盡事宜，台灣無印良品保留修改活動內容之權利，修改訊息將於本公司網站(包含但不限於各平台/各媒介等)上公佈，不另行通知。若對本活動有任何疑問與建議，請聯繫客服信箱：muji4you@mail.muji.tw。<br>
+      8.本活動獎項寄送地區僅限台、澎、金、馬地區，不提供海外寄送服務。<br>
+      9.關於MUJI無印良品蒐集、處理及利用參加者(即MUJI無印良品會員)個人資料之使用及權益悉依MUJI無印良品《會員權益聲明》及《隱私權及網站使用條款》之規範。
+    </div>
+  </details>
+  <div class="fcmp-src">資料來源：業主「1217_0103 消費滿額登記抽好禮相關警語」（2026/12/09 整理）</div>
+</div>
+<script>
+// 12月登記步驟：沿用 11 月分頁的截圖（11 月分頁拿掉後就只顯示文字版）
+document.addEventListener('DOMContentLoaded',function(){
+  var n=document.getElementById('nov-steps'),d=document.getElementById('dec-steps');
+  if(n&&d&&n.querySelector('img'))d.innerHTML=n.innerHTML;
+});
+</script>
 
 <div id="tab-store" class="panel">
   <details class="fcmp-box pk-box">
