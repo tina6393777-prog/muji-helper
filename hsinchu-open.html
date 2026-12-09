@@ -268,7 +268,9 @@ function judge(m){ // 回傳 {cat, close}
 const NOISE=/^(以上)?(收|收到|收收|已通知|已收到|好的|了解)?[，,、 ]*(謝謝|謝|感謝協助|感謝)?[\s~～!！。.]*$|^(\[?貼圖\]?|\[?照片\]?|圖片|貼圖)$|已收回訊息|已退出群組|已關閉設定|已新增|已建立記事本|已分享記事本|已張貼至記事本/;
 function buildSuggestions(msgs,cases,since){
   const idx=new Map(); // key -> case
-  for(const c of cases){const {trk,ord}=idsOf((c.order||"")+" "+(c.trk||""));trk.forEach(k=>idx.set(k,c));ord.forEach(k=>idx.set(k,c))}
+  // 同一個單號如果有「已結案」的舊案件和「未結案」的新案件，一律對到未結案那筆
+  const put=(k,c)=>{const o=idx.get(k);if(!o||(o.state==="已結案"&&c.state!=="已結案"))idx.set(k,c)};
+  for(const c of cases){const {trk,ord}=idsOf((c.order||"")+" "+(c.trk||""));trk.forEach(k=>put(k,c));ord.forEach(k=>put(k,c))}
   const upd=new Map(), add=new Map(), manual=[]; let last=since, recent=[];
   for(const m of msgs){ if(since&&m.dt<=since)continue; if(!last||m.dt>last)last=m.dt;
     if(!m.text.trim()||(m.text.trim().length<16&&NOISE.test(m.text.trim())))continue;
