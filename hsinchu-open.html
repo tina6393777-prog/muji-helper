@@ -88,6 +88,8 @@ const md=d=>(d.getMonth()+1)+"/"+d.getDate();
 function myName(force){let n=ls.get("hcOpen.by");if(!n||force){n=(prompt("請輸入你的名字（會記在更新紀錄）",n)||"").trim();if(n)ls.set("hcOpen.by",n)}
   document.getElementById("who").textContent="👤 "+(ls.get("hcOpen.by")||"設定名字");return ls.get("hcOpen.by")}
 function myPw(){let p=ls.get("hcOpen.pw");if(!p){p=(prompt("請輸入團隊密碼（只要輸入一次）")||"").trim();if(p)ls.set("hcOpen.pw",p)}return p}
+// 讀取資料也要帶密碼（Apps Script 端驗證通過才回傳案件）
+const withPw=u=>u+(u.includes("?")?"&":"?")+"pw="+encodeURIComponent(ls.get("hcOpen.pw")||"");
 
 const CACHE_KEY="hcOpen.cache.v1";
 let loading=false,again=false;
@@ -95,9 +97,12 @@ function stamp(){const t=new Date();return md(t)+" "+String(t.getHours()).padSta
 // silent=true：背景同步，不清空畫面、不顯示「載入中」
 async function load(silent){
   if(!SCRIPT_URL){document.getElementById("upd").textContent="";document.getElementById("list").innerHTML='<div class="msg">還沒設定資料來源：請把 Apps Script 的網頁應用程式網址貼到 SCRIPT_URL。</div>';return}
+  if(!myPw()){document.getElementById("upd").textContent="";document.getElementById("list").innerHTML='<div class="msg">需要輸入團隊密碼才能查看，請按「↻ 重新整理」再輸入一次。</div>';return}
   if(loading){again=true;return}loading=true;
   document.getElementById("upd").textContent=silent===true?"🔄 同步中…":"載入中…";
-  try{const r=await (await fetch(SCRIPT_URL,{cache:"no-store"})).json();DATA=(r.rows||[]).filter(x=>!HIDDEN.has(String(x.id)));
+  try{const r=await (await fetch(withPw(SCRIPT_URL),{cache:"no-store"})).json();
+    if(r.badPw){ls.del("hcOpen.pw");ls.del(CACHE_KEY);DATA=[];document.getElementById("upd").textContent="";document.getElementById("list").innerHTML='<div class="msg">密碼錯誤，請按「↻ 重新整理」重新輸入。</div>';return}
+    DATA=(r.rows||[]).filter(x=>!HIDDEN.has(String(x.id)));
     ls.set(CACHE_KEY,JSON.stringify(DATA));
     document.getElementById("upd").textContent="已更新 "+stamp();render()}
   catch(e){
@@ -209,8 +214,17 @@ function idsOf(text){const up=text.toUpperCase();
   return {trk,ord}}
 function maskName(n){n=(n||"").replace(/＊/g,"*").trim();if(!n)return"";if(n.includes("*"))return n;
   if(!/[一-鿿]/.test(n))return n.slice(0,2)+"***";return n.length<=2?n[0]+"*":n[0]+"*".repeat(n.length-2)+n[n.length-1]}
-function nameOf(text){const m=text.match(/-\s*([一-鿿A-Za-z]{1,4}[＊*]?[一-鿿A-Za-z]{0,3})\s*-\s*\d{9,10}/);return m?m[1]:""}
-const PII_LINE=/^\s*【?(電話|手機|手機號碼|連絡電話|聯絡電話|地址|收件地址|取件地址|回收地址|收件資訊|客戶姓名|姓名|收件人|寄件人)】?\s*[:：]/;
+function nameOf(text){let m=text.match(/-\s*([一-鿿A-Za-z]{1,4}[＊*]?[一-鿿A-Za-z]{0,3})\s*-\s*\d{9,10}/);if(m)return m[1];
+  // 補抓「單號-全名」或「單號 / 全名」後面沒接物流單號的寫法（例：TM261122SA014S-吳靜玫）
+  m=text.match(/(?:TM|TG)?[0-9A-Z]{8,}(?:-\d{1,3})?\s*[-\/／]\s*([一-鿿]{2,4})(?![一-鿿*＊])/);
+  if(m&&!/[已退取配請待謝貨件倉單號收派送商品客戶]/.test(m[1]))return m[1];
+  return""}
+// 同一天、同一段內容已經記在卡片上（例如同仁先手動「更新進度」，之後又匯入同一則 LINE），就不再重複寫入
+const cjk=s=>String(s||"").replace(/[^一-鿿]/g,"");
+function isDupNote(status,day,body){const b=cjk(body);if(b.length<10)return false;const key=b.slice(0,12);
+  const re=new RegExp("(^|[^0-9])"+day.replace("/","\\/")+"\\s");
+  return String(status||"").split("\n").some(l=>re.test(l)&&cjk(l).includes(key))}
+const PII_LINE=/^\s*【?(電話|手機|手機號碼|連絡電話|聯絡電話|地址|收件地址|取件地址|回收地址|收件資訊|客戶姓名|姓名|收件人|收件人姓名|寄件人)(\/客代)?】?\s*[:：]|^\s*【(電話|手機|手機號碼|連絡電話|聯絡電話|地址|收件地址|取件地址|回收地址|客戶姓名|姓名|收件人|收件人姓名|寄件人)(\/客代)?】/;
 const RE_ADDR=/\d{0,3}[\u4e00-\u9fff]{1,3}[市縣][\u4e00-\u9fff]{1,4}[區鄉鎮市][^，,。\s]*?\d+號[^，,。\s]*/g;
 function clean(text,fullName,masked){let t=text.split("\n").filter(l=>!PII_LINE.test(l))
   .join(" ").replace(RE_ADDR,"[地址]").replace(/(?<![0-9A-Za-z])09\d{2}-?\d{3}-?\d{3}(?!\d)/g,"[電話]").replace(/(?<![0-9A-Za-z])0\d{1,2}-\d{6,8}(?!\d)/g,"[電話]").replace(/\s+/g," ").trim();
@@ -224,6 +238,11 @@ function maskPII(t,masked){if(!t)return t;
   while((m=r1.exec(t)))if(!/無印|門市|倉庫|新竹/.test(m[1]))names.add(m[1]);
   const r2=/(?=[0-9]*[A-Z])[A-Z0-9]{8,}(?:-\d+)?\s*-\s*([一-鿿]{2,4})(?![一-鿿*＊])/g;
   while((m=r2.exec(t)))if(!/[已退取配請待謝貨件倉單號收派送]/.test(m[1]))names.add(m[1]);
+  // 【官網】王小明、【蝦皮】王小明 這種寫法
+  const r3=/【(?:官網|蝦皮)】\s*([一-鿿]{2,4})(?![一-鿿*＊])/g;
+  while((m=r3.exec(t)))names.add(m[1]);
+  // 單獨一行只有 3 個中文字（多半是客人全名，例如 @Jamie 下一行的名字）
+  t.split("\n").forEach(l=>{const s=l.replace(/[\s​]/g,"");if(/^[一-鿿]{3}$/.test(s)&&!/[收謝到好的解已請上]/.test(s))names.add(s)});
   names.forEach(n=>{t=t.split(n).join(maskName(n))});
   t=t.split("\n").filter(l=>!PII_LINE.test(l)).join("\n");
   const r=clean(t,nameOf(t),masked);return r==="（無文字內容）"?"（個資已隱藏）":r}
@@ -260,9 +279,10 @@ function buildSuggestions(msgs,cases,since){
       recent=recent.filter(x=>x.label!==label);recent.push({dt:m.dt,label})}
     const md=`${m.dt.getMonth()+1}/${m.dt.getDate()}`; const who=m.side==="hct"?"新竹":m.side==="muji"?"MUJI":"我方";
     const hit=keys.map(k=>idx.get(k)).find(Boolean)||null;
-    const full=nameOf(m.text); const mk=hit&&hit.name?hit.name.replace(/＊/g,"*"):maskName(full); const note=`${md} ${who}：${maskPII(statusLine(m.text),mk).slice(0,140)}`;
+    const full=nameOf(m.text); const mk=hit&&hit.name&&hit.name!=="—"?hit.name.replace(/＊/g,"*"):maskName(full); const body=maskPII(statusLine(m.text),mk).slice(0,140); const note=`${md} ${who}：${body}`;
     const j=judge(m);
     if(hit){ if(hit.state==="已結案"){manual.push(m);continue}
+      if(isDupNote(hit.status,md,body))continue;
       const u=upd.get(hit.id)||{type:"update",id:hit.id,c:hit,notes:[],cat:"",close:false,closeNote:""};
       u.notes.push(note); if(j.close){u.close=true;u.closeNote=maskPII(statusLine(m.text),mk).slice(0,60)}else{u.close=false;if(j.cat&&j.cat!==hit.cat)u.cat=j.cat;else u.cat=""}
       const f=faultOf(m.text);if(f&&!hit.fault)u.fault=f;
@@ -290,7 +310,8 @@ async function openImp(){
   if(!myName())return; if(!myPw())return;
   const el=document.getElementById("imp"),box=document.getElementById("impBox");el.style.display="block";
   box.innerHTML='<h2>📥 匯入 LINE 對話</h2><div class="hint">讀取資料中…</div>';
-  try{const r=await (await fetch(SCRIPT_URL+"?all=1",{cache:"no-store"})).json();
+  try{const r=await (await fetch(withPw(SCRIPT_URL+"?all=1"),{cache:"no-store"})).json();
+    if(r.badPw){ls.del("hcOpen.pw");box.innerHTML='<h2>📥 匯入 LINE 對話</h2><div class="hint">密碼錯誤，請關閉後再按一次「匯入 LINE 對話」重新輸入。</div><div class="foot"><button onclick="closeImp()">關閉</button></div>';return}
     IMP={all:r.rows||[],since:parseDT(r.lastImport),sinceTxt:r.lastImport};
     box.innerHTML=`<h2>📥 匯入 LINE 對話</h2>
     <div class="hint">1. 在 LINE「MUJI-新竹物流」群組 → ≡ → 設定 → 傳送聊天記錄，存成 txt<br>
@@ -344,7 +365,7 @@ function openAdd(){
   if(!myName())return; if(!myPw())return;
   const el=document.getElementById("imp"),box=document.getElementById("impBox");el.style.display="block";
   ADD={all:[],last:"",ready:null};
-  ADD.ready=fetch(SCRIPT_URL+"?all=1",{cache:"no-store"}).then(r=>r.json()).then(r=>{ADD.all=r.rows||[];ADD.last=r.lastImport||"";checkDup();return true}).catch(()=>false);
+  ADD.ready=fetch(withPw(SCRIPT_URL+"?all=1"),{cache:"no-store"}).then(r=>r.json()).then(r=>{if(r.badPw){ls.del("hcOpen.pw");return false}ADD.all=r.rows||[];ADD.last=r.lastImport||"";checkDup();return true}).catch(()=>false);
   box.innerHTML=`<h2>➕ 新增案件</h2>
   <div class="hint">在 LINE 對那則訊息按右鍵（手機長按）→ <b>複製</b>，貼到下面這格，單號、姓名、狀況會自動帶入。<br>也可以不貼，直接自己填下面的欄位。</div>
   <textarea id="adPaste" rows="4" placeholder="（選填）把 LINE 訊息貼在這裡"></textarea>
