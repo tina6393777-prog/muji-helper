@@ -215,6 +215,7 @@ function idsOf(text){const up=text.toUpperCase();
 function maskName(n){n=(n||"").replace(/＊/g,"*").trim();if(!n)return"";if(n.includes("*"))return n;
   if(!/[一-鿿]/.test(n))return n.slice(0,2)+"***";return n.length<=2?n[0]+"*":n[0]+"*".repeat(n.length-2)+n[n.length-1]}
 function nameOf(text){let m=text.match(/-\s*([一-鿿A-Za-z]{1,4}[＊*]?[一-鿿A-Za-z]{0,3})\s*-\s*\d{9,10}/);if(m)return m[1];
+  m=text.match(/-\s*([A-Za-z][A-Za-z.'’ ]{2,40}[A-Za-z])\s*-\s*\d{9,10}/);if(m)return m[1].trim();
   // 補抓「單號-全名」或「單號 / 全名」後面沒接物流單號的寫法（例：TM261122SA014S-吳靜玫）
   m=text.match(/(?:TM|TG)?[0-9A-Z]{8,}(?:-\d{1,3})?\s*[-\/／]\s*([一-鿿]{2,4})(?![一-鿿*＊])/);
   if(m&&!/[已退取配請待謝貨件倉單號收派送商品客戶]/.test(m[1]))return m[1];
@@ -282,12 +283,12 @@ function buildSuggestions(msgs,cases,since){
       recent=recent.filter(x=>x.label!==label);recent.push({dt:m.dt,label})}
     const md=`${m.dt.getMonth()+1}/${m.dt.getDate()}`; const who=m.side==="hct"?"新竹":m.side==="muji"?"MUJI":"我方";
     const hit=keys.map(k=>idx.get(k)).find(Boolean)||null;
-    const full=nameOf(m.text); const mk=hit&&hit.name&&hit.name!=="—"?hit.name.replace(/＊/g,"*"):maskName(full); const body=maskPII(statusLine(m.text),mk).slice(0,140); const note=`${md} ${who}：${body}`;
+    const full=nameOf(m.text); const mk=hit&&hit.name&&hit.name!=="—"?hit.name.replace(/＊/g,"*"):maskName(full); const raw=full&&!/[*＊]/.test(full)?m.text.split(full).join(maskName(full)):m.text; const body=maskPII(statusLine(raw),mk).slice(0,140); const note=`${md} ${who}：${body}`;
     const j=judge(m);
     if(hit){ if(hit.state==="已結案"){manual.push(m);continue}
       if(isDupNote(hit.status,md,body))continue;
       const u=upd.get(hit.id)||{type:"update",id:hit.id,c:hit,notes:[],cat:"",close:false,closeNote:""};
-      u.notes.push(note); if(j.close){u.close=true;u.closeNote=maskPII(statusLine(m.text),mk).slice(0,60)}else{u.close=false;if(j.cat&&j.cat!==hit.cat)u.cat=j.cat;else u.cat=""}
+      u.notes.push(note); if(j.close){u.close=true;u.closeNote=maskPII(statusLine(raw),mk).slice(0,60)}else{u.close=false;if(j.cat&&j.cat!==hit.cat)u.cat=j.cat;else u.cat=""}
       const f=faultOf(m.text);if(f&&!hit.fault)u.fault=f;
       upd.set(hit.id,u); continue}
     // 新案件：以第一個單號為鍵
@@ -317,7 +318,7 @@ async function openImp(){
     if(r.badPw){ls.del("hcOpen.pw");box.innerHTML='<h2>📥 匯入 LINE 對話</h2><div class="hint">密碼錯誤，請關閉後再按一次「匯入 LINE 對話」重新輸入。</div><div class="foot"><button onclick="closeImp()">關閉</button></div>';return}
     IMP={all:r.rows||[],since:parseDT(r.lastImport),sinceTxt:r.lastImport};
     box.innerHTML=`<h2>📥 匯入 LINE 對話</h2>
-    <div class="hint">1. 在 LINE「MUJI-新竹物流」群組 → ≡ → 設定 → 傳送聊天記錄，存成 txt<br>
+    <div class="hint">1. 在 LINE「MUJI-新竹物流」群組 → 右上角 ⋮ → <b>儲存聊天</b>，存成 txt<br>
     2. 選擇檔案後，系統只會讀 <b>${esc(r.lastImport)}</b> 之後的新訊息<br>3. 確認建議清單，打勾的才會寫入</div>
     <label class="file">📄 點這裡選擇 LINE 匯出的 txt 檔<input type="file" id="impFile" accept=".txt,text/plain" hidden></label>
     <div class="foot"><button onclick="closeImp()">取消</button></div>`;
