@@ -309,38 +309,43 @@ mark.hl{background:#fff176;color:#333;padding:1px 3px;border-radius:3px;font-wei
 .nw-btn:hover{background:#FFF0F0}
 
 /* ===== 芬香油回收退款（2026-12-02 新增）===== */
-#tab-oil .ol-head{background:#fff;border-radius:10px;padding:14px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-top:3px solid #B81C22}
-#tab-oil .ol-title{font-size:18px;font-weight:800;color:#B81C22}
-#tab-oil .ol-ver{font-size:12px;color:#777;margin-top:4px;line-height:1.6}
-#tab-oil .ol-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
-#tab-oil .ol-fact{background:#fff;border-radius:10px;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-left:4px solid #B81C22}
-#tab-oil .ol-fact .k{font-size:12px;font-weight:800;margin-bottom:4px;color:#B81C22}
-#tab-oil .ol-fact .v{font-size:13px;line-height:1.6;color:#333}
-#tab-oil .ol-fact.g{border-left-color:#2E7D4F}#tab-oil .ol-fact.g .k{color:#22663f}
-#tab-oil .ol-fact.b{border-left-color:#2C6E9B}#tab-oil .ol-fact.b .k{color:#235a80}
-#tab-oil .ol-fact.o{border-left-color:#C25E00}#tab-oil .ol-fact.o .k{color:#9a4b00}
-#tab-oil .ol-box{background:#fff;border-radius:10px;padding:12px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-#tab-oil .ol-h2{font-size:15px;font-weight:800;color:#B81C22;margin:2px 0 10px}
-#tab-oil .ol-prod{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start}
-#tab-oil .ol-prod img{width:150px;border-radius:8px;border:1px solid #eee}
-#tab-oil .ol-cap{font-size:12px;color:#777;text-align:center;margin-top:4px}
-#tab-oil table{width:100%;border-collapse:collapse;font-size:13px}
-#tab-oil th{background:#B81C22;color:#fff;padding:6px 8px;text-align:left;font-weight:700}
-#tab-oil td{padding:6px 8px;border-bottom:1px solid #eee}
-#tab-oil td.bc{font-family:monospace;cursor:pointer;color:#235a80}
-#tab-oil td.bc:hover{text-decoration:underline}
-#tab-oil .ol-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-#tab-oil .ol-step{background:#FBF8F2;border:1px solid #E2DCCF;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.65}
-#tab-oil .ol-step .t{font-weight:800;color:#7F0019;margin-bottom:4px}
-#tab-oil .ol-say{background:#FBF8F2;border-left:4px solid #7F0019;border-radius:6px;padding:10px 12px;font-size:14px;line-height:1.8;white-space:pre-wrap}
-#tab-oil .ol-copy{margin-top:8px;background:#B81C22;color:#fff;border:0;border-radius:6px;padding:6px 14px;font-size:13px;cursor:pointer}
-#tab-oil .ol-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
-#tab-oil .ol-warn{background:#FFF5F5;border:1px solid #F1C4C4;border-radius:10px;padding:12px 14px}
-#tab-oil .ol-warn .t{color:#9b1c1c;font-weight:800;font-size:14px;margin-bottom:6px}
-#tab-oil .ol-warn li,#tab-oil .ol-ct li{font-size:13px;line-height:1.75}
-#tab-oil .ol-ct{background:#fff;border:1px solid #e3e3e3;border-radius:10px;padding:12px 14px}
-#tab-oil .ol-ct .t{font-weight:800;font-size:14px;margin-bottom:6px}
-@media(max-width:760px){#tab-oil .ol-facts,#tab-oil .ol-steps,#tab-oil .ol-two,#tab-oil .ol-prod{grid-template-columns:1fr}}
+:is(#tab-oil,#tab-anno) .ol-head{background:#fff;border-radius:10px;padding:14px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-top:3px solid #B81C22}
+:is(#tab-oil,#tab-anno) .ol-title{font-size:18px;font-weight:800;color:#B81C22}
+:is(#tab-oil,#tab-anno) .ol-ver{font-size:12px;color:#777;margin-top:4px;line-height:1.6}
+:is(#tab-oil,#tab-anno) .ol-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+:is(#tab-oil,#tab-anno) .ol-fact{background:#fff;border-radius:10px;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-left:4px solid #B81C22}
+:is(#tab-oil,#tab-anno) .ol-fact .k{font-size:12px;font-weight:800;margin-bottom:4px;color:#B81C22}
+:is(#tab-oil,#tab-anno) .ol-fact .v{font-size:13px;line-height:1.6;color:#333}
+:is(#tab-oil,#tab-anno) .ol-fact.g{border-left-color:#2E7D4F}:is(#tab-oil,#tab-anno) .ol-fact.g .k{color:#22663f}
+:is(#tab-oil,#tab-anno) .ol-fact.b{border-left-color:#2C6E9B}:is(#tab-oil,#tab-anno) .ol-fact.b .k{color:#235a80}
+:is(#tab-oil,#tab-anno) .ol-fact.o{border-left-color:#C25E00}:is(#tab-oil,#tab-anno) .ol-fact.o .k{color:#9a4b00}
+:is(#tab-oil,#tab-anno) .ol-box{background:#fff;border-radius:10px;padding:12px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+:is(#tab-oil,#tab-anno) .ol-h2{font-size:15px;font-weight:800;color:#B81C22;margin:2px 0 10px}
+:is(#tab-oil,#tab-anno) .ol-prod{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start}
+:is(#tab-oil,#tab-anno) .ol-prod img{width:150px;border-radius:8px;border:1px solid #eee}
+:is(#tab-oil,#tab-anno) .ol-cap{font-size:12px;color:#777;text-align:center;margin-top:4px}
+:is(#tab-oil,#tab-anno) table{width:100%;border-collapse:collapse;font-size:13px}
+:is(#tab-oil,#tab-anno) th{background:#B81C22;color:#fff;padding:6px 8px;text-align:left;font-weight:700}
+:is(#tab-oil,#tab-anno) td{padding:6px 8px;border-bottom:1px solid #eee}
+:is(#tab-oil,#tab-anno) td.bc{font-family:monospace;cursor:pointer;color:#235a80}
+:is(#tab-oil,#tab-anno) td.bc:hover{text-decoration:underline}
+:is(#tab-oil,#tab-anno) .ol-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+:is(#tab-oil,#tab-anno) .ol-step{background:#FBF8F2;border:1px solid #E2DCCF;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.65}
+:is(#tab-oil,#tab-anno) .ol-step .t{font-weight:800;color:#7F0019;margin-bottom:4px}
+:is(#tab-oil,#tab-anno) .ol-say{background:#FBF8F2;border-left:4px solid #7F0019;border-radius:6px;padding:10px 12px;font-size:14px;line-height:1.8;white-space:pre-wrap}
+:is(#tab-oil,#tab-anno) .ol-copy{margin-top:8px;background:#B81C22;color:#fff;border:0;border-radius:6px;padding:6px 14px;font-size:13px;cursor:pointer}
+:is(#tab-oil,#tab-anno) .ol-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+:is(#tab-oil,#tab-anno) .ol-warn{background:#FFF5F5;border:1px solid #F1C4C4;border-radius:10px;padding:12px 14px}
+:is(#tab-oil,#tab-anno) .ol-warn .t{color:#9b1c1c;font-weight:800;font-size:14px;margin-bottom:6px}
+:is(#tab-oil,#tab-anno) .ol-warn li,:is(#tab-oil,#tab-anno) .ol-ct li{font-size:13px;line-height:1.75}
+:is(#tab-oil,#tab-anno) .ol-ct{background:#fff;border:1px solid #e3e3e3;border-radius:10px;padding:12px 14px}
+:is(#tab-oil,#tab-anno) .ol-ct .t{font-weight:800;font-size:14px;margin-bottom:6px}
+@media(max-width:760px){:is(#tab-oil,#tab-anno) .ol-facts,:is(#tab-oil,#tab-anno) .ol-steps,:is(#tab-oil,#tab-anno) .ol-two,:is(#tab-oil,#tab-anno) .ol-prod{grid-template-columns:1fr}}
+/* ===== 公告頁籤（2026-12-10 新增）===== */
+#tab-anno td{vertical-align:top}
+#tab-anno td.bc{font-weight:700}
+.an-sub{display:inline-block;font-family:monospace;cursor:pointer;color:#235a80;background:#f3f7fa;border:1px solid #d6e2ea;border-radius:5px;padding:1px 6px;margin:2px 3px 2px 0;font-size:13px}
+.an-sub:hover{text-decoration:underline}
 
 /* ===== 知識庫 v3（115/12）===== */
 .kb-srow{position:relative}
@@ -615,6 +620,7 @@ function qtGuide(inputId,tip,boxSel){
 
 <div class="tabs">
 <div class="tab active" onclick="showTab('qa',this)">📚 知識庫</div>
+<div class="tab tab-alert" onclick="showTab('anno',this)">📢 公告</div>
 <div class="tab tab-alert" onclick="showTab('sec91',this)">🚨 91APP資安</div>
 <div class="tab" onclick="showTab('nov',this)">🎁 11月活動&amp;中獎名單</div>
 <div class="tab" onclick="showTab('dec',this)">🎄 12月滿額抽獎</div>
@@ -1162,6 +1168,57 @@ document.addEventListener('DOMContentLoaded',function(){
   <div id="size-content"></div>
 </div>
 
+<div id="tab-anno" class="panel">
+  <!-- ===== 公告：重複配號訂單（2026-12-10 新增）===== -->
+  <div class="ol-head">
+    <div class="ol-title">📢 重複配號訂單｜顧客反映「商品缺件」來電速查</div>
+    <div class="ol-ver">公告日期：2026/12/10。目前已請 91APP 確認異常配號原因，有新進度會再更新本頁。</div>
+  </div>
+  <div class="ol-facts">
+    <div class="ol-fact"><div class="k">❓ 發生什麼事</div><div class="v">上週有部分訂單<b>重複配號</b>，顧客可能會來電反映<b>商品缺件</b>。</div></div>
+    <div class="ol-fact o"><div class="k">⏳ 請顧客怎麼做</div><div class="v">請顧客<b>留意 2～3 天</b>內是否有再收到包裹</div></div>
+    <div class="ol-fact b"><div class="k">🔎 我們同步做</div><div class="v"><b>跟平台確認包裹狀況</b>（貨態／配送編號）</div></div>
+    <div class="ol-fact g"><div class="k">📌 目前進度</div><div class="v">已請 <b>91APP</b> 確認異常配號原因</div></div>
+  </div>
+  <div class="ol-box">
+    <div class="ol-h2">🔍 受影響訂單查詢（9 筆主單／29 筆子單）</div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+      <input id="an-q" type="text" placeholder="輸入訂單編號（打後幾碼也可以）" oninput="annoFind()" style="flex:1;min-width:220px;padding:8px 12px;border:1px solid #d8cfc0;border-radius:8px;font-size:15px">
+      <span id="an-res" style="font-size:14px;font-weight:700"></span>
+    </div>
+    <table class="an-tb"><tr><th>#</th><th>主單號（點一下複製）</th><th>子單數</th><th>子單號（點一下複製）</th></tr><tr data-o="261202REQYT77K"><td>1</td><td class="bc" title="點一下複製主單號" onclick="olCopy(this.textContent,this)">261202REQYT77K</td><td>2</td><td><span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261202REQYT77K-1</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261202REQYT77K-2</span></td></tr><tr data-o="261201P03EN8K0"><td>2</td><td class="bc" title="點一下複製主單號" onclick="olCopy(this.textContent,this)">261201P03EN8K0</td><td>6</td><td><span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201P03EN8K0-1</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201P03EN8K0-2</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201P03EN8K0-3</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201P03EN8K0-4</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201P03EN8K0-5</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201P03EN8K0-6</span></td></tr><tr data-o="261201PRXA17F3"><td>3</td><td class="bc" title="點一下複製主單號" onclick="olCopy(this.textContent,this)">261201PRXA17F3</td><td>2</td><td><span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201PRXA17F3-1</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201PRXA17F3-2</span></td></tr><tr data-o="261201R47JRP19"><td>4</td><td class="bc" title="點一下複製主單號" onclick="olCopy(this.textContent,this)">261201R47JRP19</td><td>2</td><td><span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201R47JRP19-1</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201R47JRP19-2</span></td></tr><tr data-o="261201R8PFN9C6"><td>5</td><td class="bc" title="點一下複製主單號" onclick="olCopy(this.textContent,this)">261201R8PFN9C6</td><td>2</td><td><span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201R8PFN9C6-1</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201R8PFN9C6-2</span></td></tr><tr data-o="261201RCBYYJJW"><td>6</td><td class="bc" title="點一下複製主單號" onclick="olCopy(this.textContent,this)">261201RCBYYJJW</td><td>7</td><td><span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201RCBYYJJW-1</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201RCBYYJJW-2</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201RCBYYJJW-3</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201RCBYYJJW-4</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201RCBYYJJW-5</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201RCBYYJJW-6</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201RCBYYJJW-7</span></td></tr><tr data-o="261201RCUEY16M"><td>7</td><td class="bc" title="點一下複製主單號" onclick="olCopy(this.textContent,this)">261201RCUEY16M</td><td>2</td><td><span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201RCUEY16M-1</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201RCUEY16M-2</span></td></tr><tr data-o="261201RD46CBRQ"><td>8</td><td class="bc" title="點一下複製主單號" onclick="olCopy(this.textContent,this)">261201RD46CBRQ</td><td>4</td><td><span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201RD46CBRQ-1</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201RD46CBRQ-2</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201RD46CBRQ-3</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201RD46CBRQ-4</span></td></tr><tr data-o="261201PXUAA5A0"><td>9</td><td class="bc" title="點一下複製主單號" onclick="olCopy(this.textContent,this)">261201PXUAA5A0</td><td>2</td><td><span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201PXUAA5A0-1</span> <span class="bc an-sub" title="點一下複製" onclick="olCopy(this.textContent,this)">261201PXUAA5A0-2</span></td></tr></table>
+  </div>
+  <div class="ol-box">
+    <div class="ol-h2">✅ 接到「缺件」來電：3 個步驟</div>
+    <div class="ol-steps">
+      <div class="ol-step"><div class="t">① 查訂單</div>用上方查詢框確認是不是<b>名單內訂單</b></div>
+      <div class="ol-step"><div class="t">② 請顧客等 2～3 天</div>可能還有包裹在路上，請顧客<b>留意是否再收到包裹</b></div>
+      <div class="ol-step"><div class="t">③ 同步跟平台確認</div>查包裹狀況，寫進服務紀錄，有異常找督導</div>
+    </div>
+  </div>
+  <div class="ol-box">
+    <div class="ol-h2">💬 一句話回應（可複製）</div>
+    <div class="ol-say" id="an-say">很抱歉讓您收到的商品不齊全。您的訂單可能是分成多個包裹寄出，麻煩您這 2～3 天再留意一下是否有收到其他包裹，我們這邊也會同步跟平台確認包裹的配送狀況，有任何消息會再跟您聯繫。</div>
+    <button class="ol-copy" onclick="olCopy(document.getElementById('an-say').textContent,this)">📋 複製話術</button>
+  </div>
+  <div class="ol-two">
+    <div class="ol-warn">
+      <div class="t">⚠️ 注意</div>
+      <ul>
+        <li>配號異常原因還在請 91APP 確認中，<b>不要自己跟顧客解釋原因</b></li>
+        <li>不要先承諾補寄、退款；過了 2～3 天還沒收到，再記錄後找督導</li>
+        <li>不在名單內的缺件案，照一般缺件流程處理</li>
+      </ul>
+    </div>
+    <div class="ol-ct">
+      <div class="t">📝 服務紀錄</div>
+      <ul>
+        <li>問題摘要寫「<b>重複配號缺件</b>」關鍵字，方便統計</li>
+        <li>記下訂單編號、顧客說缺哪些商品、聯絡電話</li>
+      </ul>
+    </div>
+  </div>
+</div>
 <div id="tab-oil" class="panel">
   <!-- ===== 空間芬香油 回收退款公告（2026-12-02 新增）===== -->
   <div class="ol-head">
@@ -2352,6 +2409,10 @@ function renderDC(list){
   document.getElementById('dc-results').innerHTML=html||'<div class="empty">找不到符合的據點</div>';
 }
 function dmCopy(b){const t=b.previousElementSibling.innerText;const done=()=>{const o=b.textContent;b.textContent='✅ 已複製';b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok');},1500);};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done);}else{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done();}}
+function annoFind(){var q=(document.getElementById('an-q').value||'').trim().toUpperCase().replace(/\s/g,''),res=document.getElementById('an-res'),n=0;
+  document.querySelectorAll('#tab-anno .an-tb tr[data-o]').forEach(function(tr){var hit=!q||tr.textContent.toUpperCase().indexOf(q)>=0;tr.style.display=hit?'':'none';tr.style.background=(q&&hit)?'#fff4d6':'';if(hit)n++;});
+  if(!q){res.textContent='';return;}
+  res.innerHTML=n?'<span style="color:#B81C22">⚠️ 在名單內（'+n+' 筆），請照下方步驟處理</span>':'<span style="color:#5a7d4f">✅ 不在名單內，照一般缺件流程</span>';}
 function olCopy(t,el){try{navigator.clipboard.writeText(t.trim());}catch(e){}var o=el.textContent;el.textContent='✅ 已複製';setTimeout(function(){el.textContent=o;},1200);}
 function showTab(id,el){
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
